@@ -4,6 +4,12 @@ let tasks = [];
 const fs = require('node:fs');
 const fileName = './tasks.json';
 
+try {
+  fs.unlinkSync('./tasks.json');
+} catch (err) {
+  console.log(err);
+}
+
 // 同期的にファイルから復元
 try {
   const data = fs.readFileSync(fileName, 'utf8');
@@ -51,9 +57,7 @@ function isNotDone(task) {
  * @return {array}
  */
 function list() {
-  return tasks
-    .filter(isNotDone)
-    .map(task => task.name);
+  return tasks.filter(isNotDone).map((task) => task.name);
 }
 
 /**
@@ -61,7 +65,7 @@ function list() {
  * @param {string} taskName
  */
 function done(taskName) {
-  const indexFound = tasks.findIndex(task => task.name === taskName);
+  const indexFound = tasks.findIndex((task) => task.name === taskName);
   if (indexFound !== -1) {
     tasks[indexFound].isDone = true;
     saveTasks();
@@ -73,9 +77,7 @@ function done(taskName) {
  * @return {array}
  */
 function donelist() {
-  return tasks
-    .filter(isDone)
-    .map(task => task.name);
+  return tasks.filter(isDone).map((task) => task.name);
 }
 
 /**
@@ -83,7 +85,7 @@ function donelist() {
  * @param {string} taskName
  */
 function del(taskName) {
-  const indexFound = tasks.findIndex(task => task.name === taskName);
+  const indexFound = tasks.findIndex((task) => task.name === taskName);
   if (indexFound !== -1) {
     tasks.splice(indexFound, 1);
     saveTasks();
@@ -95,5 +97,5 @@ module.exports = {
   list,
   done,
   donelist,
-  del
+  del,
 };
